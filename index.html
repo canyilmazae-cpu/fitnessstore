@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Program">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<title>32 Haftalık Antrenman Programı</title>
+<style>
+:root{--bg:#f2f2f7;--card:#fff;--ink:#000;--mute:rgba(60,60,67,.6);--line:rgba(60,60,67,.18);--tint:#007aff;--fill:rgba(118,118,128,.12);--bar:rgba(249,249,249,.82);--acc:#ff6a00}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--ink:#fff;--mute:rgba(235,235,245,.6);--line:rgba(84,84,88,.6);--tint:#0a84ff;--fill:rgba(118,118,128,.24);--bar:rgba(22,22,24,.82);--acc:#ff9f0a}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;padding:0 0 calc(64px + env(safe-area-inset-bottom));overscroll-behavior-y:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 calc(16px + env(safe-area-inset-right)) 0 calc(16px + env(safe-area-inset-left))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--line);padding-top:env(safe-area-inset-top)}
+.nav div{height:44px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:17px}
+.large{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:14px 0 4px}
+.lead{color:var(--mute);margin:0 0 6px;font-size:15px}
+.view[hidden]{display:none}
+.sec-h{font-size:13px;text-transform:uppercase;letter-spacing:.02em;color:var(--mute);margin:26px 16px 7px}
+.sec-f{font-size:13px;color:var(--mute);margin:7px 16px 0}
+.group{background:var(--card);border-radius:12px;overflow:hidden}
+</style>
+<div class="nav"><div id="navtitle">Program</div></div>
+
+<!-- PROGRAM -->
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 0}
+.stats div{background:var(--card);border-radius:12px;padding:10px 6px;text-align:center}
+.stats b{display:block;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.stats span{color:var(--mute);font-size:12px}
+.seg{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 16px;margin:0 -16px;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;scroll-snap-align:start;min-height:36px;padding:0 16px;border-radius:18px;border:0;background:var(--fill);font-size:15px;font-weight:500;cursor:pointer}
+.seg button[aria-selected="true"],.seg button[aria-pressed="true"]{background:var(--tint);color:#fff}
+.meta{padding:12px 16px;font-size:15px}
+.meta small{display:block;color:var(--mute);font-size:13px;margin-bottom:2px}
+.meta b{color:var(--acc)}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;text-align:left;background:none;border:0;padding:8px 12px 8px 16px;cursor:pointer;position:relative}
+.row+.row::before{content:"";position:absolute;left:68px;right:0;top:0;border-top:.5px solid var(--line)}
+.row:active{background:var(--fill)}
+.row img{width:40px;height:54px;object-fit:cover;border-radius:8px;background:#111;flex:none}
+.row .n{flex:1;min-width:0}
+.row .n b{display:block;font-size:16px;font-weight:500;line-height:1.25}
+.row .n span{color:var(--mute);font-size:13px}
+.row .s{font-weight:600;color:var(--acc);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px}
+.row .chev{color:var(--mute);opacity:.5;font-size:20px;line-height:1;flex:none}
+.tag{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--acc);border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:2px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:11px 16px;position:relative;font-size:16px}
+.kv+.kv::before{content:"";position:absolute;left:16px;right:0;top:0;border-top:.5px solid var(--line)}
+.kv span:last-child{color:var(--mute);text-align:right;font-size:15px}
+.kv b{font-weight:600}
+</style>
+<main class="wrap view" id="v-program">
+  <h1 class="large">32 Haftalık Program</h1>
+  <p class="lead">16 hafta full body, sonra 16 hafta üst / alt bölgesel. Harekete dokununca videosu açılır.</p>
+  <div class="stats">
+    <div><b>32</b><span>hafta</span></div>
+    <div><b>6</b><span>faz</span></div>
+    <div><b>3→4</b><span>gün</span></div>
+    <div><b>37</b><span>hareket</span></div>
+  </div>
+  <p class="sec-h">Faz seç</p>
+  <div class="seg" role="tablist" id="tabs"></div>
+  <div class="group" style="margin-top:12px"><div class="meta" id="meta"></div></div>
+  <div id="days"></div>
+  <p class="sec-h">Yol haritası</p>
+  <div class="group">
+    <div class="kv"><span><b>Faz 1</b> · Hafta 1-4</span><span>Full body · 13 hareket</span></div>
+    <div class="kv"><span><b>Faz 2</b> · Hafta 5-10</span><span>Full body · kas hacmi</span></div>
+    <div class="kv"><span><b>Faz 3</b> · Hafta 11-16</span><span>Full body · kuvvet + hacim</span></div>
+    <div class="kv"><span><b>Geçiş</b> · Hafta 17</span><span>Hafif hafta + test</span></div>
+    <div class="kv"><span><b>Faz 4</b> · Hafta 18-25</span><span>Üst / Alt · 4 gün</span></div>
+    <div class="kv"><span><b>Faz 5</b> · Hafta 26-32</span><span>Üst / Alt · zayıf bölgeler</span></div>
+  </div>
+  <p class="sec-f">Hafif haftalar (aynı ağırlık, yarı set): 8, 13, 17, 22 ve 29. hafta.</p>
+</main>
+
+<!-- HAREKETLER -->
+<style>
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-top:12px}
+.card{background:var(--card);border:0;border-radius:12px;overflow:hidden;cursor:pointer;padding:0;text-align:left}
+.card:active{opacity:.7}
+.card[hidden]{display:none}
+.card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#111}
+.card div{padding:9px 11px 11px}
+.card b{display:block;font-size:14px;font-weight:600;line-height:1.25}
+.card span{color:var(--mute);font-size:12px}
+</style>
+<main class="wrap view" id="v-hareketler" hidden>
+  <h1 class="large">Hareketler</h1>
+  <p class="lead">37 hareket. Kas grubuna göre filtrele.</p>
+  <div class="seg" id="filters" style="margin-top:12px"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<!-- KURALLAR -->
+<style>
+.rule{padding:12px 16px;position:relative}
+.rule+.rule::before{content:"";position:absolute;left:16px;right:0;top:0;border-top:.5px solid var(--line)}
+.rule b{display:block;font-size:16px;font-weight:600;margin-bottom:2px}
+.rule p{margin:0;color:var(--mute);font-size:15px}
+</style>
+<main class="wrap view" id="v-kurallar" hidden>
+  <h1 class="large">Kurallar</h1>
+  <p class="lead">Her fazda geçerli.</p>
+  <p class="sec-h">Antrenman</p>
+  <div class="group">
+    <div class="rule"><b>İlerleme</b><p>Tüm setlerde tekrar aralığının üst sınırına ulaşınca ağırlığı artır (dumbbell 1-2 kg, barbell 2,5-5 kg) ve alt sınırdan yeniden başla.</p></div>
+    <div class="rule"><b>Dinlenme</b><p>Ana hareketlerde 2-3 dakika, diğerlerinde 60-90 saniye.</p></div>
+    <div class="rule"><b>Isınma</b><p>5 dakika tempolu yürüyüş, sonra ilk hareketin 2 hafif seti.</p></div>
+    <div class="rule"><b>Durma kuralı</b><p>Eklemde keskin ağrıda hareketi bırak. İki antrenman üst üste performans düşerse o haftayı hafif hafta yap.</p></div>
+  </div>
+  <p class="sec-h">Takip</p>
+  <div class="group">
+    <div class="rule"><b>Kayıt</b><p>Her antrenmanda hareket, ağırlık ve tekrar sayısını yaz.</p></div>
+    <div class="rule"><b>Ölçüm</b><p>4 haftada bir, aynı gün sabah: kilo, bel çevresi, önden ve yandan fotoğraf, üç ana hareketin ağırlıkları.</p></div>
+    <div class="rule"><b>Beslenme ve uyku</b><p>Kilo başına 1,6-2 g protein, 7 saatten fazla uyku.</p></div>
+  </div>
+  <p class="sec-h">Bölgesele geçiş (17. hafta)</p>
+  <div class="group">
+    <div class="rule"><b>Geçiş şartı</b><p>Son 8 haftada antrenmanların en az %85'i yapıldıysa, ana hareketlerde artış yavaşladıysa ve seanslar 70 dakikayı geçiyorsa geç; değilse Faz 3'ü 4 hafta uzat.</p></div>
+    <div class="rule"><b>Test</b><p>Squat, bench press ve barbell row'da temiz formla 5 tekrar yapabildiğin en yüksek ağırlığı kaydet. Faz 4'e bunun %85-90'ı ile başla.</p></div>
+  </div>
+  <p class="sec-f">Videolar yapay zekâ ile üretilmiştir ve hareketi tanımak içindir; bazı kliplerde form ya da ekipman gerçeğinden farklı olabilir. Program genel bilgi amaçlıdır; kronik bir rahatsızlığın ya da sakatlığın varsa başlamadan önce doktoruna danış.</p>
+</main>
+
+<!-- TAB BAR -->
+<style>
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+.tabbar a{flex:1;max-width:200px;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:var(--mute);font-size:10.5px;font-weight:500}
+.tabbar a[aria-current="page"]{color:var(--tint)}
+.tabbar svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<nav class="tabbar" aria-label="Bölümler">
+  <a href="#program" data-v="program"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Program</a>
+  <a href="#hareketler" data-v="hareketler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M6 8v8M18 8v8M3.5 10v4M20.5 10v4"/></svg>Hareketler</a>
+  <a href="#kurallar" data-v="kurallar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7h11M8 12h11M8 17h11"/><circle cx="4.5" cy="7" r=".6"/><circle cx="4.5" cy="12" r=".6"/><circle cx="4.5" cy="17" r=".6"/></svg>Kurallar</a>
+</nav>
+
+<!-- SHEET -->
+<style>
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:100%;max-width:520px;margin:auto auto 0;border-radius:14px 14px 0 0;max-height:94dvh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+@media (min-width:700px){dialog{margin:auto;border-radius:14px;max-width:400px}}
+.grab{width:36px;height:5px;border-radius:3px;background:var(--line);margin:6px auto 8px}
+dialog video{width:100%;display:block;background:#000;max-height:58dvh;aspect-ratio:9/16;object-fit:contain}
+.dbody{padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
+.dbody h3{margin:0;font-size:20px;font-weight:700}
+.dbody p{margin:3px 0 0;color:var(--mute);font-size:15px}
+.done{display:block;width:100%;min-height:50px;margin-top:14px;border:0;border-radius:12px;background:var(--tint);color:#fff;font-size:17px;font-weight:600;cursor:pointer}
+.done:active{opacity:.7}
+</style>
+<dialog id="dlg" aria-labelledby="dname">
+  <div class="grab" aria-hidden="true"></div>
+  <video id="dvid" loop muted playsinline webkit-playsinline controls></video>
+  <div class="dbody"><h3 id="dname"></h3><p id="dtr"></p><p id="dmus"></p><button class="done" id="dclose">Tamam</button></div>
+</dialog>
+
+<script>
+const EX={
+"goblet-squat":["Dumbbell Goblet Squat","Goblet squat","Bacak","Ön bacak, kalça"],
+"back-squat":["Barbell High Bar Squat","Barbell squat","Bacak","Ön bacak, kalça"],
+"split-squat":["Split Squat","Split squat (vücut ağırlığı)","Bacak","Ön bacak, kalça"],
+"bulgarian-split-squat":["Bulgarian Split Squat","Bulgar squat","Bacak","Ön bacak, kalça"],
+"reverse-lunge":["Reverse Lunge","Geriye lunge (vücut ağırlığı)","Bacak","Ön bacak, kalça"],
+"db-reverse-lunge":["Dumbbell Reverse Lunge","Dumbbell ile geriye lunge","Bacak","Ön bacak, kalça"],
+"db-rdl":["Dumbbell Romanian Deadlift","Dumbbell Romanian deadlift","Bacak","Arka bacak, kalça, bel"],
+"barbell-rdl":["Barbell Romanian Deadlift","Barbell Romanian deadlift","Bacak","Arka bacak, kalça, bel"],
+"deadlift":["Barbell Deadlift","Deadlift","Bacak","Arka bacak, kalça, sırt"],
+"glute-bridge":["Glute Bridge","Kalça köprüsü","Bacak","Kalça, arka bacak"],
+"hip-thrust":["Barbell Hip Thrust","Barbell hip thrust","Bacak","Kalça, arka bacak"],
+"leg-extension":["Dumbbell Leg Extension","Dumbbell ile bacak açma","Bacak","Ön bacak"],
+"hamstring-curl":["Dumbbell Hamstring Curl","Dumbbell ile bacak bükme","Bacak","Arka bacak"],
+"barbell-calf-raise":["Barbell Calf Raises","Ayakta baldır kaldırma","Bacak","Baldır"],
+"seated-calf-raise":["Dumbbell Seated Calf Raise","Oturarak baldır kaldırma","Bacak","Baldır"],
+"db-bench-press":["Dumbbell Bench Press","Düz dumbbell press","Göğüs","Göğüs, triceps"],
+"bench-press":["Bench Press","Barbell bench press","Göğüs","Göğüs, triceps, ön omuz"],
+"incline-db-press":["Incline Dumbbell Bench Press","Eğimli dumbbell press","Göğüs","Üst göğüs, ön omuz"],
+"db-row":["Single Arm Dumbbell Row","Tek kol dumbbell row","Sırt","Kanat, biceps"],
+"incline-row":["Dumbell Incline Bench Row","Eğimli sehpada dumbbell row","Sırt","Kanat, üst sırt"],
+"barbell-row":["Barbell Bent Over Row","Eğilerek barbell row","Sırt","Kanat, üst sırt"],
+"pull-up":["Pull Ups","Barfiks","Sırt","Kanat, biceps"],
+"chin-up":["Chin Ups","Ters tutuş barfiks","Sırt","Kanat, biceps"],
+"ohp-db":["Dumbbell Overhead Press","Dumbbell omuz presi","Omuz","Ön ve orta omuz, triceps"],
+"ohp-barbell":["Barbell Overhead Press","Barbell omuz presi","Omuz","Ön ve orta omuz, triceps"],
+"lateral-raise":["Dumbbell Lateral Raise","Yana açış","Omuz","Orta omuz"],
+"rear-delt-fly":["Dumbbell Rear Delt Fly","Eğilerek arkaya açış","Omuz","Arka omuz, üst sırt"],
+"db-curl":["Dumbbell Curl","Dumbbell curl","Kol","Biceps"],
+"hammer-curl":["Dumbbell Hammer Curl","Hammer curl","Kol","Biceps, ön kol"],
+"barbell-curl":["Barbell Curl","Barbell curl","Kol","Biceps"],
+"tricep-extension":["Dumbbell Overhead Tricep Extension","Baş üstü triceps açış","Kol","Triceps"],
+"skull-crusher":["Barbell Skull Crusher","Skull crusher","Kol","Triceps"],
+"kickback":["Dumbbell Kickback","Triceps kickback","Kol","Triceps"],
+"plank":["Forearm Plank","Plank","Karın","Karın, gövde"],
+"leg-raise":["Leg Raises","Yatarak bacak kaldırma","Karın","Alt karın"],
+"knee-raise":["Hanging Knee Raises","Asılarak diz çekme","Karın","Alt karın"],
+"russian-twist":["Dumbbell Russian Twist","Russian twist","Karın","Yan karın"]
+};
+// full body: [faz1 slug, faz2-3 slug, ana hareket mi]
+const FB=[
+ ["Gün 1: Squat günü","Pazartesi",[["goblet-squat","back-squat",1],["db-bench-press","db-bench-press",0],["db-row","barbell-row",0],["lateral-raise","lateral-raise",0],["db-curl","db-curl",0],["plank","plank",0]]],
+ ["Gün 2: Kalça ve arka bacak günü","Çarşamba",[["db-rdl","barbell-rdl",1],["ohp-db","ohp-db",1],["incline-row","pull-up",0],["split-squat","bulgarian-split-squat",0],["tricep-extension","tricep-extension",0],["leg-raise","knee-raise",0]]],
+ ["Gün 3: Tek taraflı + üst göğüs","Cuma",[["reverse-lunge","db-reverse-lunge",0],["incline-db-press","incline-db-press",1],["db-row","db-row",0],["glute-bridge","hip-thrust",0],["rear-delt-fly","rear-delt-fly",0],["hammer-curl","hammer-curl",0]]]
+];
+const F1=[["ohp-db","3 x 15"],["lateral-raise","3 x 15"],["rear-delt-fly","3 x 15"],["back-squat","3 x 10"],["bulgarian-split-squat","3 x 15"],["db-row","3 x 15"],["pull-up","3 x 15"],["incline-db-press","3 x 15"],["db-bench-press","3 x 15"],["db-curl","3 x 15"],["hammer-curl","3 x 15"],["tricep-extension","3 x 15"],["kickback","3 x 15"]];
+const SPLIT=[
+ ["Üst A (ağır)","Pazartesi",[["bench-press","4 x 5-8",1],["barbell-row","4 x 6-8",1],["ohp-barbell","3 x 6-10",0],["pull-up","3 x maks.",0],["lateral-raise","3 x 12-15",0],["barbell-curl","3 x 8-12",0],["skull-crusher","3 x 10-12",0]]],
+ ["Alt A (ağır)","Salı",[["back-squat","4 x 5-8",1],["barbell-rdl","3 x 8-10",1],["bulgarian-split-squat","3 x 8-10",0],["leg-extension","3 x 12-15",0],["barbell-calf-raise","3 x 12-15",0],["knee-raise","3 x 10-15",0]]],
+ ["Üst B (hacim)","Perşembe",[["incline-db-press","3 x 8-12",0],["db-row","3 x 10-12",0],["ohp-db","3 x 10-12",0],["chin-up","3 x maks.",0],["rear-delt-fly","3 x 12-15",0],["hammer-curl","3 x 10-12",0],["tricep-extension","3 x 10-12",0]]],
+ ["Alt B (hacim)","Cuma",[["deadlift","3 x 5",1],["hip-thrust","3 x 8-12",0],["db-reverse-lunge","3 x 10",0],["hamstring-curl","3 x 12-15",0],["seated-calf-raise","3 x 15",0],["plank","3 x 60 sn",0],["russian-twist","3 x 20",0]]]
+];
+const PH=[
+ {t:"Faz 1",w:"Hafta 1-4",m:"<b>Başlangıç.</b> 13 hareketlik tek antrenman, haftada 3 gün, sırayla. İlk iki hafta 2 setle başlayıp sonra 3 sete çıkman önerilir; her set bittiğinde 3 tekrar daha yapabilecek gibi olmalısın.",k:"f1"},
+ {t:"Faz 2",w:"Hafta 5-10",m:"<b>Hacim.</b> Asıl hareketlere geçiş. Her harekette 3 set, 8-12 tekrar; set sonunda 1-2 tekrar payı kalsın. 8. hafta hafif hafta.",k:"f2"},
+ {t:"Faz 3",w:"Hafta 11-16",m:"<b>Kuvvet + hacim.</b> Ana hareketlerde 4 set 5-8 tekrar, diğerlerinde 3 set 10-15 tekrar. 13. hafta hafif hafta.",k:"f3"},
+ {t:"Geçiş",w:"Hafta 17",m:"<b>Hafif hafta ve test.</b> Faz 3 günlerini yarı setle yap. Son gün squat, bench press ve barbell row'da temiz formla 5 tekrar yapabildiğin en yüksek ağırlığı kaydet. Faz 4'e bunun %85-90'ı ile başla.",k:"f3"},
+ {t:"Faz 4",w:"Hafta 18-25",m:"<b>Üst / Alt bölgesel.</b> Haftada 4 gün; her kas haftada 2 kez. A günleri ağır, B günleri hacim. 22. hafta hafif hafta.",k:"sp"},
+ {t:"Faz 5",w:"Hafta 26-32",m:"<b>Yoğunlaştırma.</b> Hareketler Faz 4 ile aynı. Geride kalan 1-2 bölgeyi seç ve o bölgenin hareketlerine birer set ekle; diğerlerine dokunma. 29. hafta hafif hafta.",k:"sp"}
+];
+function sets(k,slug,main){
+  if(slug==="plank")return k==="f1"?"3 x 30 sn":"3 x 45-60 sn";
+  if(k==="f1")return "2-3 x 10-12";
+  if(k==="f2")return "3 x 8-12";
+  return main?"4 x 5-8":"3 x 10-15";
+}
+const $=s=>document.querySelector(s);
+function row(slug,s,main){
+  const e=EX[slug],b=document.createElement('button');
+  b.className='row';b.type='button';
+  b.innerHTML='<img alt="" loading="lazy" src="posters/'+slug+'.jpg"><span class="n"><b></b><span></span></span><span class="s"></span><span class="chev" aria-hidden="true">›</span>';
+  b.querySelector('b').textContent=e[0];
+  if(main){const t=document.createElement('span');t.className='tag';t.textContent='ana';b.querySelector('b').appendChild(t);}
+  b.querySelector('.n > span').textContent=e[1];
+  b.querySelector('.s').textContent=s;
+  b.addEventListener('click',()=>openEx(slug));
+  return b;
+}
+function show(i){
+  const p=PH[i];
+  document.querySelectorAll('#tabs button').forEach((b,j)=>{b.setAttribute('aria-selected',j===i?'true':'false');if(j===i&&b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'center'});});
+  $('#meta').innerHTML='<small>'+p.w+'</small>'+p.m;
+  const d=$('#days');d.innerHTML='';
+  if(p.k==='f1'){
+    const h=document.createElement('p');h.className='sec-h';h.textContent='Pazartesi · Çarşamba · Cuma';d.appendChild(h);
+    const c=document.createElement('div');c.className='group';
+    F1.forEach(x=>c.appendChild(row(x[0],x[1],0)));
+    d.appendChild(c);
+    const f=document.createElement('p');f.className='sec-f';f.textContent='13 hareket, toplam 39 set. Pull-up yapamıyorsan Lat Pulldown ile değiştir.';d.appendChild(f);
+  }
+  const src=p.k==='f1'?[]:(p.k==='sp'?SPLIT:FB);
+  src.forEach(day=>{
+    const h=document.createElement('p');h.className='sec-h';h.textContent=day[1]+' · '+day[0];d.appendChild(h);
+    const c=document.createElement('div');c.className='group';
+    day[2].forEach(x=>{
+      if(p.k==='sp')c.appendChild(row(x[0],x[1],x[2]));
+      else{const slug=p.k==='f1'?x[0]:x[1];c.appendChild(row(slug,sets(p.k,slug,x[2]),x[2]&&p.k==='f3'));}
+    });
+    d.appendChild(c);
+  });
+  try{localStorage.setItem('faz',String(i));}catch(e){}
+}
+PH.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=p.t;b.addEventListener('click',()=>show(i));$('#tabs').appendChild(b);});
+let start=0;try{const v=parseInt(localStorage.getItem('faz'),10);if(v>=0&&v<PH.length)start=v;}catch(e){}
+show(start);
+
+const dlg=$('#dlg'),dv=$('#dvid');
+function openEx(slug){
+  const e=EX[slug];
+  dv.poster='posters/'+slug+'.jpg';dv.src='videos/'+slug+'.mp4';
+  $('#dname').textContent=e[0];$('#dtr').textContent=e[1];$('#dmus').textContent=e[2]+' · '+e[3];
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+  const pr=dv.play();if(pr&&pr.catch)pr.catch(()=>{});
+}
+function closeEx(){dv.pause();dv.removeAttribute('src');dv.load();if(dlg.close)dlg.close();else dlg.removeAttribute('open');}
+$('#dclose').addEventListener('click',closeEx);
+dlg.addEventListener('click',ev=>{if(ev.target===dlg)closeEx();});
+dlg.addEventListener('cancel',ev=>{ev.preventDefault();closeEx();});
+
+["Tümü","Bacak","Göğüs","Sırt","Omuz","Kol","Karın"].forEach((g,i)=>{const b=document.createElement('button');b.type='button';b.textContent=g;b.setAttribute('aria-pressed',i===0?'true':'false');
+  b.addEventListener('click',()=>{document.querySelectorAll('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+    document.querySelectorAll('#grid .card').forEach(c=>{c.hidden=!(g==="Tümü"||c.dataset.g===g);});});
+  $('#filters').appendChild(b);});
+Object.keys(EX).forEach(slug=>{const e=EX[slug],c=document.createElement('button');c.type='button';c.className='card';c.dataset.g=e[2];
+  c.innerHTML='<img alt="" loading="lazy" src="posters/'+slug+'.jpg"><div><b></b><span></span></div>';
+  c.querySelector('b').textContent=e[0];c.querySelector('span').textContent=e[2]+' · '+e[3];
+  c.addEventListener('click',()=>openEx(slug));$('#grid').appendChild(c);});
+
+const TITLES={program:'Program',hareketler:'Hareketler',kurallar:'Kurallar'};
+function route(){
+  let v=(location.hash||'').slice(1);if(!TITLES[v])v='program';
+  document.querySelectorAll('.view').forEach(m=>{m.hidden=m.id!=='v-'+v;});
+  document.querySelectorAll('.tabbar a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  $('#navtitle').textContent=TITLES[v];window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
